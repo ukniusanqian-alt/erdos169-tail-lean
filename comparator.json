@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos169.erdos_169.variants.uniform_tail_of_erdos_3",
+    "Erdos169.erdos_169.variants.finite_extremal_sums_of_erdos_3"
+  ],
+  "definition_names": [
+    "Set.IsAPOfLengthWith",
+    "Set.IsAPOfLength",
+    "Set.IsAPOfLengthFree",
+    "Erdos169.reciprocalSum",
+    "Erdos169.f"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

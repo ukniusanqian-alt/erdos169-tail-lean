@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Two questions attached to Erdős Problem 169 follow from Erdős Problem 3"
+  description: >-
+    Lean 4 / Mathlib proof of two conditional statements. Let f(k) be the supremum of the sum of
+    1/n over sets of positive integers with no k-term arithmetic progression (Erdős Problem 169).
+    Assume the statement of Erdős Problem 3: a set of positive integers whose reciprocals have a
+    divergent sum contains arbitrarily long arithmetic progressions. Then (1) for every k ≥ 3 and
+    ε > 0 there is N such that every set of integers ≥ N with no k-term arithmetic progression has
+    reciprocal sum less than ε, which is a question of Erdős (1980) recorded on
+    erdosproblems.com/169; and (2) f(k) is finite for every k ≥ 3. The proof of (1) places finite
+    parts of hypothetical counterexamples in blocks, each starting beyond twice the end of the
+    previous one; the union has a divergent reciprocal sum and no (k+1)-term progression. (2)
+    follows from (1). Problem 3 itself is a hypothesis here and is not proved or imported.
+  authors:
+    - "ukniusanqian-alt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "ukniusanqian-alt"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B25", "05D10"]
+
+sources:
+  - title: "Review comment on google-deepmind/formal-conjectures pull request #6685: the uniform-tail question of Erdős Problem 169 follows from Problem 3"
+    authors:
+      - "ukniusanqian-alt"
+    id: "https://github.com/google-deepmind/formal-conjectures/pull/6685#pullrequestreview-6311606030"
+    type: "web post"
+    location: "https://github.com/google-deepmind/formal-conjectures/pull/6685#pullrequestreview-6311606030, the paragraphs headed Proof"
+    relationship: "formalizes"
+    note: "This is the source of the proof of the first statement. The comment gives the block argument: finite pieces B_i of counterexamples A_{N_i}, with N_{i+1} > 2 max B_i; a (k+1)-term progression in the union has all terms but the first in one block. The Lean proof follows it, with the explicit thresholds N_{i+1} = 2 max B_i + N_i + 1. The comment also notes the converse direction; that direction is used here only in the form needed for the second statement (the tail bound with ε = 1 bounds f(k)). The comment and this formalization were produced by the same AI system (Claude Fable 5.2 in Claude Code) and the same operator, the GitHub user ukniusanqian-alt, on the same day; no human mathematician has checked the argument. The same proof is written out in the README of this repository. The comment was written before we read the discussion thread of the problem (fourth entry of this list); the block argument is not new, see the second and fourth entries."
+    license: "unknown"
+    author_endorsement: "participated"
+  - title: "The sum of the reciprocals of a set of integers with no arithmetic progression of k terms"
+    authors:
+      - "Joseph L. Gerver"
+    id: "https://doi.org/10.1090/S0002-9939-1977-0439796-9"
+    type: "paper"
+    location: "Proc. Amer. Math. Soc. 62 (1977), 211-214"
+    relationship: "independently-proves"
+    note: "erdosproblems.com/169 attributes to this paper the theorem that Erdős Problem 3 is equivalent to f(k) being finite for all k. The second statement proved here (f(k) is finite for every k ≥ 3, assuming Problem 3) is one direction of that theorem. We did not read the paper: the publisher's site did not serve it to our tools. The argument formalized here was written without it. According to T. Tao's description of the paper in the discussion thread of the problem (fourth entry of this list), Gerver takes pieces in intervals [2 a(m-1), a(m)] and passes from k to k+1; that is the block argument formalized here, so the proof of the second statement should be regarded as Gerver's. We do not know whether the paper also states the uniform-tail form (the first statement here)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #169"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/169"
+    type: "web post"
+    location: "https://www.erdosproblems.com/169 (page last edited 04 April 2026), last paragraph of the remarks"
+    relationship: "background"
+    note: "Source of the question formalized as the conclusion of the first statement: 'In [Er80] Erdős asks whether for every ε > 0 and k ≥ 3 if A is a set of integers without a k-term arithmetic progression such that min(A) is sufficiently large in terms of ε and k then the sum of 1/n over A is less than ε.' [Er80] is P. Erdős, A survey of problems in combinatorial number theory, Ann. Discrete Math. 6 (1980), 89-115, p. 92; we cite it from this page and did not read it. The page was last edited before Problem 3 was proved and lists the question without an answer. The main question of the page, whether f(k)/log W(k) tends to infinity, is not addressed here."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Discussion thread of Erdős Problem #169, comments of T. Tao (4-5 September 2025)"
+    authors:
+      - "Terence Tao"
+    id: "https://www.erdosproblems.com/forum/thread/169"
+    type: "web post"
+    location: "https://www.erdosproblems.com/forum/thread/169, comments of 23:31 on 04 Sep 2025 and 01:29 on 05 Sep 2025"
+    relationship: "independently-proves"
+    note: "The first comment proves that if f(k) is infinite then some set with no k-term progression has a divergent reciprocal sum: finite pieces, each with minimum greater than twice the maximum of the earlier ones, refined at random to remove progressions with one term in earlier pieces. The second comment says that Gerver's argument lets k slip to k+1, which avoids the random refinement. The formalized argument is of this second kind. We read the thread only after the Lean proof was finished. The thread does not discuss the uniform-tail question of [Er80]."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #3"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/3"
+    type: "web post"
+    location: "https://www.erdosproblems.com/3"
+    relationship: "background"
+    note: "The hypothesis of both statements. google-deepmind/formal-conjectures records Problem 3 as solved, by an internal OpenAI model in September 2026 (OpenAI, Quasipolynomial Bounds for Arithmetic Progressions, OpenAI Math Release preprint, 2026), and links a Lean proof in the repository openai/math. We did not read that preprint and did not build or check that Lean proof; nothing from it is used here."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/3.lean"
+    relationship: "other"
+    note: "Source of the hypothesis: the statement of Erdos3.erdos_3 is reproduced verbatim as the hypothesis h3 of both theorems. That file links a Lean proof of erdos_3 in openai/math."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean"
+    relationship: "other"
+    note: "Source of the definitions Set.IsAPOfLengthWith, Set.IsAPOfLength and Set.IsAPOfLengthFree, whose bodies are reproduced verbatim (Apache-2.0)."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/6685"
+    relationship: "other"
+    note: "Open pull request by another contributor (commit 934e31c47b5309ceee55d4c671afa9c646c3de78) that proposes FormalConjectures/ErdosProblems/169.lean. The definitions reciprocalSum and f and the conclusions of the two theorems here are those of its statements erdos_169.variants.uniform_tail and erdos_169.variants.finite_extremal_sums. We checked locally, inside a checkout of formal-conjectures with that file added, that the two library theorems applied to Erdos3.erdos_3 have exactly the types of those two statements. The pull request was not merged when this was written, so the statements there may still change."
+
+status:
+  scope: >-
+    Proves two implications with the statement of Erdős Problem 3 as hypothesis: the uniform-tail
+    statement asked by Erdős in 1980 (for every k ≥ 3 and ε > 0, sets of integers ≥ N with no
+    k-term arithmetic progression have reciprocal sum less than ε once N is large), and the
+    finiteness of f(k) for every k ≥ 3. Problem 3 is not proved here. The converse implications
+    (which make the three statements equivalent) are not formalized. The main question of Erdős
+    Problem 169, whether f(k)/log W(k) tends to infinity, and the known lower bounds for f(k) are
+    not addressed. The argument is elementary and not new: the second statement is one direction
+    of a theorem of Gerver (1977), and the block argument is, by T. Tao's description, Gerver's.
+    What may be new is the remark that it answers the 1980 question now that Problem 3 is proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2 (claude-fable-5-2)"]
+      framework: "Claude Code"
+      tool_setup: "An AI agent found the argument while reviewing a pull request, wrote the statements, wrote the Lean source, compiled it with lake against pinned Mathlib and iterated on compiler errors. The operator directed the work."
+      cost:
+        wall_time: "about 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "The agent was reviewing formal-conjectures pull request #6685 and noticed that one statement marked open follows from Problem 3. It was then asked to formalize that implication and the finiteness of f(k), with the statement of Problem 3 as a hypothesis."
+  spend_usd: "subscription-based"
+  notes: "The argument, the statements and the Lean proof were produced by an AI system (Claude Fable 5.2 in Claude Code) operated by the GitHub user ukniusanqian-alt. No human mathematician has checked the argument; it is checked by Lean."
+
+fidelity:
+  divergences: "The Lean proof follows the block argument of the first source. Differences of detail: the thresholds are N_0 = 1 and N_{i+1} = 2 max B_i + N_i + 1 (the extra terms make monotonicity and positivity immediate); reciprocal sums are computed in the extended non-negative reals and converted to non-summability over the reals only at the end; the progression given by Problem 3 is taken of some length K ≥ k + 1 and only its terms a + n d with n ≤ k are used. The sets in the first statement are required not to contain 0 (as in the statement proposed in formal-conjectures); in the extended non-negative reals the reciprocal of 0 is infinite. The second statement bounds f(k) by the sum of 1/n over 1 ≤ n < N plus 1, where N is the threshold given by the first statement for ε = 1."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "lake build passes with no sorry in the proof development; #print axioms reports only propext, Classical.choice and Quot.sound; no native_decide. The types of the five definitions and two theorems in Challenge.lean and Solution.lean were compared by a script and are equal. The two library theorems were also type-checked against Erdos3.erdos_3 and the statements of pull request #6685 inside a checkout of formal-conjectures. No independent human review."
+
+alignment:
+  namespace: "Erdos169"
+  statements:
+    - source: "erdosproblems.com/169, question of [Er80]: uniform smallness of reciprocal sums of sets with no k-term progression and large minimum"
+      lean: "Erdos169.erdos_169.variants.uniform_tail_of_erdos_3"
+      module: "Challenge"
+      status: "proved"
+      note: "Conditional on the hypothesis h3, the statement of Erdős Problem 3. For every k ≥ 3 and real ε > 0 there is N such that every set A of natural numbers with 0 ∉ A, no k-term arithmetic progression and all elements ≥ N has reciprocalSum A < ENNReal.ofReal ε."
+    - source: "erdosproblems.com/169: f(k) is finite for all k (one direction of Gerver's equivalence with Problem 3)"
+      lean: "Erdos169.erdos_169.variants.finite_extremal_sums_of_erdos_3"
+      module: "Challenge"
+      status: "proved"
+      note: "Conditional on the hypothesis h3, the statement of Erdős Problem 3. For every k ≥ 3, f k < ⊤, where f k is the supremum of reciprocalSum A over sets A of positive integers with no k-term arithmetic progression."
+
+acknowledgements: "Mathlib; google-deepmind/formal-conjectures for the definitions of arithmetic progressions and the statement of Problem 3; the author of formal-conjectures pull request #6685 for the formal statements of the two variants; erdosproblems.com."
