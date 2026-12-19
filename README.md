@@ -35,6 +35,10 @@ theorem erdos_169.variants.finite_extremal_sums_of_erdos_3
 Here `reciprocalSum A = ∑' n : A, (n : ℝ≥0∞)⁻¹` and
 `f k = ⨆ (A : Set ℕ) (_ : 0 ∉ A) (_ : A.IsAPOfLengthFree k), reciprocalSum A`.
 
+Both theorems are registered with Palomar as
+[PALOMAR-2026-12-14-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000016&version=1)
+(version 1, registered on 14 December 2026, from commit `fb76218`).
+
 ## What is and is not claimed
 
 - Both theorems are **conditional**: they take the statement of Problem 3 as the hypothesis `h3`.
